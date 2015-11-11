@@ -147,9 +147,9 @@ After:
       <div class="minmaxwidthpixels" EQCSS_1_2="EQCSS_1_2"></div>
     </div>
 
-(NB: as you can see, an element can belong to multiple Element Queries (and thus, carry multiple GUID's), and if multiple elements share a common parent, the parent will have multiple "parent GUID"'s.
+(NB: as you can see, an element can belong to multiple Element Queries (and thus, carry multiple GUID's), and if multiple elements share a common parent, the parent will have multiple "parent GUID"'s.)
 
-Then, a &lt;style> block is created in the page's HEAD for each GUID (and the GUID becomes the id of the &lt;style block).
+Then, a &lt;style> block is created in the page's HEAD for each GUID (and the GUID becomes the id of the &lt;style> block).
 
 Ex:
 
@@ -160,6 +160,8 @@ Ex:
       <style id="EQCSS_1_1"></style>
       <style id="EQCSS_1_2"></style>
     </head>
+
+(NB: these style blocks are created at the first call of EQCSS.apply(). During the next calls, they are just reused if they already exist)
 
 ---
 
