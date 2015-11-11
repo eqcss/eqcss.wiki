@@ -79,14 +79,46 @@ After:
     "@element ".comments" and (max-width: 400px){  .comments { background: yellow; }  }
     @element ".minwidthpercents" and (min-width: 80%){ .minwidthpercents { background: yellow; } }"
 
+Then, another bunch of RegExps parse these lines and separate the queries, selectors, conditions and styles.
+
+    EQCSS.queries = [
+      "@element ".comments" and (max-width: 400px){  .comments { background: yellow; }  }",
+      "@element ".minwidthpercents" and (min-width: 80%){ .minwidthpercents { background: yellow; } }"
+    ]
+
+    EQCSS.selectors = [
+      ".comments",
+      ".minwidthpercents"
+    ]
+
+    EQCSS.conditions = [
+      [
+        {
+          measure: "max-width,
+          value: "400px"
+        }
+      ],
+      [
+        {
+          measure: "min-width",
+          value: "80%"
+        }
+      ]
+    ]
+
+    EQCSS.styles= [
+      ".comments { background: yellow; }",
+      ".minwidthpercents { background: yellow; }"
+    ]
 
 ---
 
 ### EQCSS.apply()
 
+todo
+
 ---
 
 ### Polyfills
 
-
-
+todo
