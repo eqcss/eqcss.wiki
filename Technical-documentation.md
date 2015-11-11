@@ -45,6 +45,41 @@ We have a global object EQCSS containing 2 functions:
 
 ### EQCSS.load()
 
+EQCSS code can be written alongside regular CSS code. Its syntax ( @element (...) { ... } ) is clean and custom enough to keep them ignored by browsers.
+
+That's why we allowed inserting EQCSS code in &lt;style> blocks (for embedded style) and &lt;link rel=stylesheet href=...> links (for external CSS files).
+
+If you want to keep your EQCSS code separated from regular CSS, you can also include it in a &lt;script type="text/eqcss"> block (for embedded style) or &lt;script type="text/eqcss" src=...> includes (for external files)
+
+EQCSS.load fetches these four types of elements in the page, and gather their content into a string, EQCSS.code
+
+Embedded styles are read via element.innerHTML, external files are read via a synchronous AJAX request.
+
+EQCSS.code is then cleaned by a bunch of RegExps that remove all the comments, trim extra spaces and put each query on a separate line.
+
+Before:
+
+    <style>
+    /* Hi */
+    @element ".comments" and (max-width: 400px){
+      .comments { background: yellow; }
+    }
+    /* BYE */
+    </style>
+    <script type="text/eqcss">
+    @element ".minwidthpixels" and (min-width: 250px){
+      .minwidthpixels { background: yellow; }
+    }
+    </script>
+
+
+After:
+
+    EQCSS.code = 
+    "@element ".comments" and (max-width: 400px){  .comments { background: yellow; }  }
+    @element ".minwidthpercents" and (min-width: 80%){ .minwidthpercents { background: yellow; } }"
+
+
 ---
 
 ### EQCSS.apply()
