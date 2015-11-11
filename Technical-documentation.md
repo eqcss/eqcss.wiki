@@ -21,7 +21,7 @@ So I will focus on the technical part: how does it work?
 
 When we started this project, the requirements for EQCSS were:
 - extend CSS with revolutionary selectors and meta-selectors
-- define a great syntax for Element Queries (most of the proposals we could find online didn't suit us)
+- define a great syntax for "Element Queries" allowing to style elements based on their size or content (most of the syntax proposals we could find online didn't suit us)
 - standalone (no jQuery)
 - light
 - fast
@@ -74,7 +74,7 @@ Before (HTML):
     </script>
 
 
-After:
+After (JS):
 
     EQCSS.code = 
     "@element ".comments" and (max-width: 400px){  .comments { background: yellow; }  }
@@ -120,9 +120,50 @@ Then, another bunch of RegExps parse these lines and separate the queries, selec
 
 ### EQCSS.apply()
 
-todo
+We now have a collection of EQCSS selectors. The first thing we can do with it is to query the page's DOM to retrieve all the elements corresponding to these selectors, and mark them with a "GUID": a custom and unique attribute.
+
+This attribute contains two numbers representing the current Element query, and the current element matching this query. The parent of each matched element is also marked with a custom attribute, or "parent GUID". Here's an example: 
+
+Before:
+
+    <div>
+      <div class="comments"></div>
+    </div>
+    <div>
+      <div class="comments"></div>
+      <div class="comments minmaxwidthpixels"></div>
+      <div class="minmaxwidthpixels"></div>
+    </div>
+    
+
+After:
+
+    <div EQCSS_0_0_parent="EQCSS_0_0_parent">
+      <div <div class="comments" EQCSS_0_0="EQCSS_0_0"></div>
+    </div>
+    <div EQCSS_0_1_parent="EQCSS_0_1_parent" EQCSS_1_0_parent="EQCSS_1_0_parent" EQCSS_1_1_parent="EQCSS_1_1_parent" EQCSS_1_2_parent="EQCSS_1_2_parent">
+      <div class="comments minmaxwidthpixels" EQCSS_0_1="EQCSS_0_1" EQCSS_1_0="EQCSS_1_0"></div>
+      <div class="minmaxwidthpixels" EQCSS_1_1="EQCSS_1_1"></div>
+      <div class="minmaxwidthpixels" EQCSS_1_2="EQCSS_1_2"></div>
+    </div>
+
+(NB: as you can see, an element can belong to multiple Element Queries (and thus, carry multiple GUID's), and if multiple elements share a common parent, the parent will have multiple "parent GUID"'s.
+
+Then, a &lt;style> block is created in the page's HEAD for each GUID (and the GUID becomes the id of the &lt;style block).
+
+Ex:
+
+    <head>
+      <style id="EQCSS_0_0"></style>
+      <style id="EQCSS_0_1"></style>
+      <style id="EQCSS_1_0"></style>
+      <style id="EQCSS_1_1"></style>
+      <style id="EQCSS_1_2"></style>
+    </head>
 
 ---
+
+to be continued
 
 ### Polyfills
 
