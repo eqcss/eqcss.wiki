@@ -214,6 +214,7 @@ Many polyfills were included into EQCSS to allow a good compatibility between br
   - document.querySelector() and querySelectorAll() (just a basic version that works with ids, classes and tag names)
   - element.textcontent
 
+--- 
 
 Cheers!
 M.E.
