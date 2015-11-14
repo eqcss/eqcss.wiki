@@ -168,10 +168,52 @@ Ex:
 
 (NB: these style blocks are created once, at the first call of EQCSS.apply(). During the next calls, they are just reused if they already exist)
 
----
+Then, for each query, and for each element matching the query, we have to test if all the query's conditions are met.
 
-to be continued
+We save the element's computedStyle as well as it's parent's computedStyle, because they will be required to test the conditions.
+
+A big JS switch allows to test each condition's measure (ex: "min-width", "max-width", etc.) and compare it to the condition's value and unit (ex: "40%", "250px").
+
+All computed styles are defined by default in px, so to support other units (like %, em, vw, vh, etc.), we first need to convert these units into pixels. Depending on the unit chosen, this conversion requires the element's own computedStyle, or its parent's, or the root element's (&lt;html>).
+
+There are also conditions that use units but not computedStyle, like min(or max)-scroll-x(or y) that use the element's scrollTop and scrollLeft instead.
+
+Finally, some conditions (like min/max-children or min/max-characters) require no units and no computedStyle at all. They just depend on the element's content.
+
+Anyway, if all the conditions of a query are met by an element, then EQCSS will fetch the &lt;style> block associated to this element (in the page's &lt;head>) and fill it with the query's css.
+
+Ex: if the element &lt;div data-eqcss-1-0> matches the query 1, then the head will contain this:
+
+    <head>
+      <style id="eqcss-0-0"></style>
+      <style id="eqcss-0-1"></style>
+      <style id="eqcss-0-2"></style>
+      <style id="eqcss-1-0">.class2 { background: yellow; }</style>
+      <style id="eqcss-1-1"></style>
+    </head>
+
+And the browser will instantly apply this style on all the page.
+
+At the contrary, if all the conditions are NOT met, the &lt;style> block is emptied and the corresponding style disappears into the page.
+
+Special keywords are handled like this:
+- To make scoped styles, eqcss allows to use the keyword $this into the query. The trick here is to replace "$this" with "[data-eqcss_X_Y]" before copying the css code into the &lt;style> block. This produced a CSS selector that matches only the element having the current GUID, i.e. the current element, that we want to call "$this".
+- "$parent" is quite similar: EQCSS replaces it with "[data-eqcss-X-Y-parent]" in the CSS code before applying it.
+- "$root" is replaced by "html"
+- And when EQCSS meets something like "var(abcd)" or "var(oneFunction())", it evaluates the expression inside (in JavaScript) the parenthesis and replaces it with the value returned. Ex: if abcd = 40, "width: var(abcd)px" becomes "width: 40px".
+
+---
 
 ### Polyfills
 
-todo
+Many polyfills were included into EQCSS to allow a good compatibility between browsers:
+- domready(func): calls the function passed in parameter as soon as the DOM is ready (it happens before onLoad)
+- EQCSS-polyfills.js also contains polyfills specific for IE < 9:
+  - addEventListener()
+  - getComputedStyle() / getPropertyValue()
+  - document.querySelector() and querySelectorAll() (just a basic version that works with ids, classes and tag names)
+  - element.textcontent
+
+
+Cheers!
+M.E.
