@@ -41,7 +41,7 @@ We have a global object EQCSS containing 2 functions:
 
 - EQCSS.apply(), called automatically when the DOM is ready (after EQCSS.load), but also when the user interacts with the page. Its role is to test all the Element Queries parsed by EQCSS.load() and apply their respective styles into the page if it is applicable. It's called after "resize" events by default, but developers can also decide to call it after events like click, text input, scroll (like at the end of the test page: https://github.com/eqcss/eqcss/blob/gh-pages/test.html), or manually as soon as the display needs to be updated.
 
-Ex: apply EQCSS after keydonw events:
+Ex: apply EQCSS after keydown events:
 
     window.addEventListener("keydown", function(){
         EQCSS.apply();
