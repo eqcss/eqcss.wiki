@@ -200,7 +200,7 @@ Special keywords are handled like this:
 - To make scoped styles, eqcss allows to use the keyword $this into the query. The trick here is to replace "$this" with "[data-eqcss_X_Y]" before copying the css code into the &lt;style> block. This produced a CSS selector that matches only the element having the current GUID, i.e. the current element, that we want to call "$this".
 - "$parent" is quite similar: EQCSS replaces it with "[data-eqcss-X-Y-parent]" in the CSS code before applying it.
 - "$root" is replaced by "html"
-- And when EQCSS meets something like "var(abcd)" or "var(oneFunction())", it evaluates the expression inside (in JavaScript) the parenthesis and replaces it with the value returned. Ex: if abcd = 40, "width: var(abcd)px" becomes "width: 40px".
+- And when EQCSS meets something like "eval("abcd")" or "eval("oneFunction()")", it evaluates the expression inside (in JavaScript) the parenthesis and replaces it with the value returned. Ex: if abcd = 40, "width: eval("abcd")px" becomes "width: 40px".
 
 ---
 
