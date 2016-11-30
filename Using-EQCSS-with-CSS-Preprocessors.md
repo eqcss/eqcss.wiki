@@ -24,12 +24,12 @@ This is the second easiest method for loading EQCSS. Anywhere you can write regu
 
 - Github user [@thejase](https://gist.github.com/thejase) has written a [SASS mixin to generate `@element` queries](https://gist.github.com/thejase/d2107285b6e10315dd6bc055115647fe) which should further help SASS users 
 
-### EQCSS && Less
+### EQCSS & Less
 
 - the meta-selectors `$this`, `$root`, `$parent`, `$prev`, and `$next` are also aliased with `eq_` in addition to `$`, allowing you to write the same selectors as `eq_this`, `eq_root`, `eq_parent`, `eq_prev`, and `eq_next` anywhere. This should remove the conflict between SASS and `$`
 
 
-### EQCSS && Stylus
+### EQCSS & Stylus
 
 - the meta-selectors `$this`, `$root`, `$parent`, `$prev`, and `$next` are also aliased with `eq_` in addition to `$`, allowing you to write the same selectors as `eq_this`, `eq_root`, `eq_parent`, `eq_prev`, and `eq_next` anywhere. This should remove the conflict between SASS and `$`
 
@@ -37,6 +37,10 @@ This is the second easiest method for loading EQCSS. Anywhere you can write regu
 
 > Getting stylus to play nice was a little bit of a trick. It kept changing the word "and" to "&&". It took me two nights to find the problem. I am sure you know the feeling. I fixed the problem by escaping the word like this \a\n\d. Now I can use stylus vars in eqcss and ready to rock and roll!
 
-## EQCSS && PostCSS
+### EQCSS & PostCSS
 
 More info needed (let me know, or edit this if you have experience using these two together)
+
+## Troubleshooting
+
+Currently EQCSS syntax is unspecified, but we are working to get a spec drafted so it can be proposed. Many tool authors may be waiting until a spec is at least proposed before adding any support for the syntax from their end - so if you find yourself trying to use EQCSS with your tools now and it's not working inside the tools, it may be a lot simpler to include your EQCSS syntax using one of the other methods listed above (.eqcss file, script tag, inline style tag) to exclude it from your preprocessing build process entirely!
