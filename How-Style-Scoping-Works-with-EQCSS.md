@@ -97,9 +97,13 @@ Here's another explanation of hot `$this` affects styles:
 
 There are many potential uses for style scoping, so I'll just list the ones that have proven the most useful to me over the past two years:
 
-- **Style scoping makes it easy to 'quarantine' your styles.** When building modules, embeddable widgets, or adding new code to old sites it can be nice to have the peace of mind knowing that 100% of the new styles you are adding to the website are contained within the scope of the element they apply to, and _will not_ be applying to anything else on the page.
+### Style scoping makes it easy to 'quarantine' your styles
 
-- **Selectively quarantining your styles** Tools that build things like HTML5 animations sometimes have a feature where they can either allow your animation to inherit styles on the page, or be 100% self-contained. With style scoping you have total control over how permeable you want your styles to be. A style like this would allow its children to inherit styles from the page it's embedded on:
+When building modules, embeddable widgets, or adding new code to old sites it can be nice to have the peace of mind knowing that 100% of the new styles you are adding to the website are contained within the scope of the element they apply to, and _will not_ be applying to anything else on the page.
+
+### Selectively quarantining your styles
+
+Tools that build things like HTML5 animations sometimes have a feature where they can either allow your animation to inherit styles on the page, or be 100% self-contained. With style scoping you have total control over how permeable you want your styles to be. A style like this would allow its children to inherit styles from the page it's embedded on:
 
 ```css
 @element '#animation' {}
@@ -122,9 +126,11 @@ This would reset (in most browsers) all styles for the scoped element and all of
 
 Now with style scoping we can have the same styling flexibility as embeds in an `iframe` with better interactivity with the pages it's embedded on.
 
-- **Writing Element Queries** When you add responsive conditions to scoped styles you can build responsive websites without using `@media` queries. This is something that has proven really useful for building layouts as self-responsive modules that all fit into a basic page layout. These modules can be displayed in all kinds of different websites, with all sorts of different visual styles and branding, and you never have to fiddle with `@media` query breakpoints when moving the modules around from layout to layout since they are based on the properties of the elements themselves, not based on the dimensions or properties of the browser and viewport.
+### Writing Element Queries
 
-Some of the responsive conditions you can add to scoped styles in EQCSS include: `min-height`, `max-height`, `min-width| max-width`, `min-characters`, `max-characters`, `min-lines`, `max-lines`, `min-children`, `max-children`, `min-scroll-y`, `max-scroll-y`, `min-scroll-x`, `max-scroll-x`, `orientation`, `min-aspect-ratio`, `max-aspect-ratio` which make this sort of responsive styling a _lot_ more flexible than what `@media` queries can do.
+When you add responsive conditions to scoped styles you can build responsive websites without using `@media` queries. This is something that has proven really useful for building layouts as self-responsive modules that all fit into a basic page layout. These modules can be displayed in all kinds of different websites, with all sorts of different visual styles and branding, and you never have to fiddle with `@media` query breakpoints when moving the modules around from layout to layout since they are based on the properties of the elements themselves, not based on the dimensions or properties of the browser and viewport.
+
+Some of the responsive conditions you can add to scoped styles in EQCSS include: `min-height`, `max-height`, `min-width`, `max-width`, `min-characters`, `max-characters`, `min-lines`, `max-lines`, `min-children`, `max-children`, `min-scroll-y`, `max-scroll-y`, `min-scroll-x`, `max-scroll-x`, `orientation`, `min-aspect-ratio`, `max-aspect-ratio` which make this sort of responsive styling a _lot_ more flexible than what `@media` queries can do.
 
 ## Conclusion
 
