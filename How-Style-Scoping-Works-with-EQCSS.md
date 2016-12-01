@@ -13,7 +13,7 @@ If you think of a web page, everything in your document is a child of the HTML e
 ```css
 @media (min-width: 500) {
   body {
-    background: lime
+    background: lime;
   }
 }
 ```
