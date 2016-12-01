@@ -1,6 +1,6 @@
 One of the CSS concepts I've been experimenting with for the past couple of years is the idea of 'style scoping'. There have been a number of different proposals for the way this might work, and early support even crept into Firefox at one point, but as far as I know all development for supporting style scoping has been stopped now. So what is style scoping, how can we use it, and what is it good for?
 
-Style scoping is the idea that you can select an element anywhere in your document to serve as a point of reference as you write styles. Originally the idea was to for containment purposes, but with scoped styles and the addition of any kind of respsonsive query you suddenly have a very powerful new way to build responsive layouts!
+Style scoping is the idea that you can select an element anywhere in your document to serve as a point of reference as you write styles. Originally the idea was for containment purposes, but with scoped styles and the addition of any kind of responsive query you suddenly have a very powerful new way to build responsive layouts!
 
 You might describe "element queries" as "scoped styles with a responsive condition".
 
