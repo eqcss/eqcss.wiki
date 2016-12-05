@@ -83,13 +83,13 @@ Here's another explanation of hot `$this` affects styles:
 ```css
 @element 'div' and (min-width: 500px) {
   $this { background: red; }
-  /* When any div is <500px, make that div red */
+  /* When any div is >=500px, make that div red */
 
   div { background: lime }
-  /* When any div is <500px, make all divs on the page lime */
+  /* When any div is >=500px, make all divs on the page lime */
 
   $this div { background: gold }
-  /* When any div is <500px, make all divs inside the scope gold */
+  /* When any div is >=500px, make all divs inside the scope gold */
 }
 ```
 
