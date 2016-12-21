@@ -78,7 +78,7 @@ EQCSS.throttle = function(){
 
 What this means is that if you send `EQCSS.apply()` to JavaScript it will trigger an instant recalculation, but if you send `EQCSS.throttle()` it will wait `200ms` and then apply EQCSS. If you sent triggered `EQCSS.throttle()` hundreds of times within `200ms` it would only execute 1 time, and then reset the counter and be ready to begin counting down to execute in another `200ms` after that.
 
-## Adding your own triggers
+## Adding Your own Triggers
 
 Suppose you need to add your own event listener to recalculate EQCSS when an event happens, here are two ways you could do that - one to recalculate EQCSS immediately with `EQCSS.apply()`, and a second to trigger a lazy recalculation with `EQCSS.throttle()`
 
@@ -92,7 +92,7 @@ window.addEventListener('hashchange',EQCSS.apply)
 window.addEventListener('hashchange',EQCSS.throttle)
 ```
 
-## Triggering EQCSS's global functions from inside JavaScript modules
+## Triggering EQCSS's Global Functions from Inside JavaScript Modules
 
 As of version 1.4.0 of the plugin, the entire thing is built like a polyfill, or a shim - something intended to be very small, run in the global scope, almost like a _browser_ plugin, instead of a _javascript_ plugin. Think of it like the Typekit javascript, or something you need to add to your website one time and you're set.
 
@@ -105,6 +105,88 @@ What are the problems with this? Well first is that if you're trying to import E
 The second is that in some frameworks users find that referencing `EQCSS.apply` or `EQCSS.throttle` returns `undefined`. It may be possible that the framework or tool you are using has a way to allow you to access functions running in the global scope (React will let you prepend it with `window` to access them at `window.EQCSS.apply()` and `window.EQCSS.throttle()`) but how this works may be different for each framework and workflow.
 
 In the future we are looking to package up the EQCSS plugin in a way that allows it to be loaded by module loaders like Node or webpack, without losing the ability to run independently as a plugin if loaded directly in the browser.
+
+## Animating EQCSS recalculations
+
+Here's another example of something you might need to do. In this example we have a button that adds an `.active` class to an element, and the width is animated over `2s` using a CSS transition. We also have a `height` powered by an EQCSS style. By default, the animation won't be very smooth:
+
+```html
+<input type=button value=toggle onclick="
+  var div = document.querySelector('div')
+  div.classList.toggle('active')
+">
+<div></div>
+<style>
+  div {
+    width: 50px;
+    background: lime;
+    transition: width 2s ease-in-out;
+  }
+  .active {
+    width: 200px;
+  }
+  @element 'div' {
+    $this {
+      height: 100ew;
+    }
+  }
+</style>
+<script src=http://elementqueries.com/EQCSS.js></script>
+```
+
+For a smoother transition you would need to continuously recalculate EQCSS for a specified duration of time. You could make a helper function in JavaScript that takes a given duration (in `ms`) during which you want to recalculate EQCSS, and run `EQCSS.apply()` continuously for the duration you need.
+
+Here I've added requestAnimationFrame(animation.go) that runs at the same time our class gets added and is uses the function in the animation object down below.
+
+```html
+<input type=button value=toggle onclick="
+  var div = document.querySelector('div')
+  div.classList.toggle('active')
+  requestAnimationFrame(animation.go)
+">
+<div></div>
+<style>
+  div {
+    width: 50px;
+    background: lime;
+    transition: width 2s ease-in-out;
+  }
+  .active {
+    width: 200px;
+  }
+  @element 'div' {
+    $this {
+      height: 100ew;
+    }
+  }
+</style>
+<script>
+  var animation = {
+    start: 0,
+    duration: 2000,
+    active: false,
+    go: function(){
+      if (animation.active == false){
+        animation.start = performance.now()
+        animation.active = true
+      }
+      var elapsed = Math.floor(performance.now() - animation.start)
+      if (elapsed < animation.duration) {
+        EQCSS.apply()
+        console.log(1)
+        requestAnimationFrame(animation.go)
+      } else {
+        animation.active = false
+      }
+    }
+  }
+</script>
+<script src=http://elementqueries.com/EQCSS.js></script>
+```
+
+Here we have a function, animation.go() that will continuously run EQCSS.apply() for 2000ms by default, or whatever duration we give it.
+
+Here's a link to a demo with a choppy and smooth toggle: http://codepen.io/tomhodgins/pen/gLZJwO/
 
 ## Further questions
 
