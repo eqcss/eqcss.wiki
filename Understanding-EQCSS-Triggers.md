@@ -184,7 +184,7 @@ Here I've added requestAnimationFrame(animation.go) that runs at the same time o
 <script src=http://elementqueries.com/EQCSS.js></script>
 ```
 
-Here we have a function, animation.go() that will continuously run EQCSS.apply() for 2000ms by default, or whatever duration we give it.
+Here we have a function, animation.go() that will continuously run `EQCSS.apply()` for `2000ms` by default, or whatever duration we give it.
 
 Here's a link to a demo with a choppy and smooth toggle: http://codepen.io/tomhodgins/pen/gLZJwO/
 
