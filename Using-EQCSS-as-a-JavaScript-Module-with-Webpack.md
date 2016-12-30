@@ -2,7 +2,7 @@ Since [version 1.5.0](https://github.com/eqcss/eqcss/releases/tag/v1.5.0) EQCSS 
 
 ## What does modularization do?
 
-There are a few advantages to using JavaScript modules, compared to writing all of your JavaScript in the global scope. For EQCSS, which functions like a shim or polyfill, it's important that the JavaScript of the plugin end up loaded in the final page, but unlike a lot of other NPM modules you don't need to work with EQCSS in your backend very often.
+There are a few advantages to using JavaScript modules, compared to writing all of your JavaScript in the global scope. For EQCSS, which functions like a shim or polyfill, it's important that the JavaScript of the plugin end up loaded in the final page, but unlike a lot of other npm modules you don't need to work with EQCSS in your backend very often.
 
 There are two methods that help add additional control over when the EQCSS plugin recalculates styles: `EQCSS.apply()` and `EQCSS.throttle()`. The first, `EQCSS.apply()` will recalculate the styles the plugin is watching immediately. The second, `EQCSS.throttle()` allows us to make a throttled request to recalculate styles that is capped at running once every 200ms.
 
@@ -22,15 +22,15 @@ Now that we have a folder created for this demonstration, let's move into it
 cd example
 ```
 
-## Initialize NPM
+## Initialize `npm`
 
-To facilitate the installation of EQCSS and webpack, and to run our build script we will be using NPM. To get started with NPM you need to initialize it inside your folder with `npm init`. By adding `-y` we can accept all the default options and get to work faster.
+To facilitate the installation of EQCSS and webpack, and to run our build script we will be using npm. To get started with npm you need to initialize it inside your folder with `npm init`. By adding `-y` we can accept all the default options and get to work faster.
 
 ```bash
 npm init -y
 ```
 
-After this has run, NPM should have created a file named `package.json` with the following content in the folder you're working in:
+After this has run, npm should have created a file named `package.json` with the following content in the folder you're working in:
 
 ```javascript
 {
@@ -49,18 +49,18 @@ After this has run, NPM should have created a file named `package.json` with the
 
 ## Install EQCSS
 
-The next step is to add EQCSS to your project by installing it from NPM with `npm install eqcss`. The `--S` will tell NPM to save EQCSS as a dependency in our `package.json` file.
+The next step is to add EQCSS to your project by installing it from npm with `npm install eqcss`. The `--S` will tell npm to save EQCSS as a dependency in our `package.json` file.
 
 ```bash
-npm install eqcss --S
+npm install eqcss -s
 ```
 
 ## Install Webpack
 
-Next we want to use Webpack as our module loader in this example, we we'll need to install Webpack from NPM and save it as a dependency as well.
+Next we want to use Webpack as our module loader in this example, we we'll need to install Webpack from npm and save it as a dependency as well.
 
 ```bash
-npm install webpack --S
+npm install webpack -s
 ```
 
 After these two steps you should see EQCSS and Webpack listed under the `dependencies` section of your `package.json` file:
@@ -195,9 +195,9 @@ Add a `<link>` pointing to `styles.css` and a `<script>` tag that loads `dist/bu
 <script src=dist/bundle.js></script>
 ```
 
-## Build with NPM
+## Build with npm
 
-Now we're ready to build and test the site. To run Webpack using the script we added to NPM we can use the following command in the main folder of our project:
+Now we're ready to build and test the site. To run Webpack using the script we added to npm we can use the following command in the main folder of our project:
 
 ```
 npm run build
