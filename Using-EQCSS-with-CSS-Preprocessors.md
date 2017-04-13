@@ -18,7 +18,7 @@ One added benefit to storing your EQCSS syntax in its own file is that you can s
 
 This is the second easiest method for loading EQCSS. Anywhere you can write regular CSS you can include EQCSS as well, and as long as EQCSS.js is present on the page at the time the stylesheet loads it will parse and interpret the styles. This method also allows you to include EQCSS in CSS stylesheets output by preprocessors like SASS, Less, Stylus, PostCSS, and others. Here are a few tips & tricks to help navigate around EQCSS's custom syntax while using these tools.
 
-### EQCSS && SASS
+### EQCSS & SASS
 
 - the meta-selectors `$this`, `$root`, `$parent`, `$prev`, and `$next` are also aliased with `eq_` in addition to `$`, allowing you to write the same selectors as `eq_this`, `eq_root`, `eq_parent`, `eq_prev`, and `eq_next` anywhere. This should remove the conflict between SASS and `$`
 
