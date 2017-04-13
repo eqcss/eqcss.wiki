@@ -26,12 +26,12 @@ This is the second easiest method for loading EQCSS. Anywhere you can write regu
 
 ### EQCSS & Less
 
-- the meta-selectors `$this`, `$root`, `$parent`, `$prev`, and `$next` are also aliased with `eq_` in addition to `$`, allowing you to write the same selectors as `eq_this`, `eq_root`, `eq_parent`, `eq_prev`, and `eq_next` anywhere. This should remove the conflict between SASS and `$`
+- the meta-selectors `$this`, `$root`, `$parent`, `$prev`, and `$next` are also aliased with `eq_` in addition to `$`, allowing you to write the same selectors as `eq_this`, `eq_root`, `eq_parent`, `eq_prev`, and `eq_next` anywhere. This should remove the conflict between Less and `$`
 
 
 ### EQCSS & Stylus
 
-- the meta-selectors `$this`, `$root`, `$parent`, `$prev`, and `$next` are also aliased with `eq_` in addition to `$`, allowing you to write the same selectors as `eq_this`, `eq_root`, `eq_parent`, `eq_prev`, and `eq_next` anywhere. This should remove the conflict between SASS and `$`
+- the meta-selectors `$this`, `$root`, `$parent`, `$prev`, and `$next` are also aliased with `eq_` in addition to `$`, allowing you to write the same selectors as `eq_this`, `eq_root`, `eq_parent`, `eq_prev`, and `eq_next` anywhere. This should remove the conflict between Stylus and `$`
 
 - Github user [@findborg](https://github.com/findborg) [comments](https://github.com/eqcss/eqcss/issues/42#issuecomment-260138124) about using EQCSS with Stylus:
 
